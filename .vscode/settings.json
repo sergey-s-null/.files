@@ -83,6 +83,7 @@
         "Desktop": true,
         "Documents": true,
         "Downloads": true,
+        "mnt": true,
         "Pictures": true,
         "Projects": true,
         "Public": true,
