@@ -4,6 +4,7 @@
 * `/etc/fstab` - config file (**root** permission).
 * `ntfs-3g` - package for **ntfs** **read-write** mode.
 * `ncdu` - NCurses Disk Usage (WinDirStat alternative).
+* `fuser` - display process IDs currently using files or sockets.
 
 ## Media Transfer Protocol
 
