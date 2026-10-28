@@ -47,8 +47,6 @@
         ".config/Throne": true,
         ".config/thunderbird": true,
         ".config/trashrc": true,
-        ".config/user-dirs.dirs": true,
-        ".config/user-dirs.locale": true,
         ".config/vesktop": true,
         ".config/vivaldi": true,
         ".config/xsettingsd": true,
