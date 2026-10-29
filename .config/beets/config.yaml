@@ -2,11 +2,19 @@ directory: ~/syncthing-folders/music
 library: ~/syncthing-folders/music/.meta/library.db
 import:
     move: yes
-    languages: ru en
+    # languages: ru en
+    languages: en
 paths:
     singleton: Non-Album/$artist/$title
     default: $albumartist/$album%aunique{}/$track $title
-plugins: musicbrainz mbsync
+plugins:
+    - musicbrainz
+    - mbsync
+    - replaygain
 musicbrainz:
     host: musicbrainz.org
     extra_tags: [alias, country, tracks, year]
+replaygain:
+    auto: yes
+    backend: ffmpeg
+    targetlevel: 89
