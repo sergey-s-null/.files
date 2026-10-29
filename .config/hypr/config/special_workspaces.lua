@@ -38,7 +38,8 @@ hl.workspace_rule({
 
 hl.workspace_rule({
     workspace = "special:" .. music,
-    on_created_empty = common.dspstr.launch("kitty -e rmpc"),
+    -- on_created_empty = common.dspstr.launch("kitty -e rmpc"),
+    on_created_empty = common.dspstr.launch("tauon"),
     gaps_out = 40,
 })
 
