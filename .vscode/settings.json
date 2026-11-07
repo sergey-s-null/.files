@@ -90,7 +90,4 @@
         "Templates": true,
         "Videos": true,
     },
-    "Lua.workspace.library": [
-        "/usr/share/hypr/stubs/hl.meta.lua"
-    ],
 }
