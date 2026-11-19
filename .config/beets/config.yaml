@@ -11,6 +11,8 @@ plugins:
     - musicbrainz
     - mbsync
     - replaygain
+    - fetchart
+    - embedart
 musicbrainz:
     host: musicbrainz.org
     extra_tags: [alias, country, tracks, year]
@@ -18,3 +20,11 @@ replaygain:
     auto: yes
     backend: ffmpeg
     targetlevel: 89
+fetchart:
+    auto: yes
+    sources:
+        - coverart: release releasegroup
+embedart:
+    auto: yes
+    ifempty: no
+    remove_art_file: yes
