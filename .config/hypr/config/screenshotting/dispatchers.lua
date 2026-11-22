@@ -16,8 +16,5 @@ return {
         .. " && grim -g \"$geometry\" - | satty --filename - --output-filename $filepath"
         .. " && [ -f $filepath ] && wl-copy < \"$filepath\""
     ),
-    pin = hl.dsp.exec_cmd(
-        "geometry=$(slurp)"
-        .. " && grim -g \"$geometry\" - | feh - --class feh-pinned-screenshot --scale-down --auto-zoom --no-menus"
-    ),
+    pin = hl.dsp.exec_cmd("fish -c screenshot-pin"),
 }
