@@ -8,13 +8,6 @@ return {
         .. " && mkdir -p $scrdir"
         .. " && grim -g \"$geometry\" - | tee $scrdir/$(date +" .. fileNameFormat .. ") | wl-copy"
     ),
-    modify_before_save = hl.dsp.exec_cmd(
-        "geometry=$(slurp)"
-        .. " && scrdir=" .. screenshotsDirectory
-        .. " && filepath=$scrdir/$(date +" .. fileNameFormat .. ")"
-        .. " && mkdir -p $scrdir"
-        .. " && grim -g \"$geometry\" - | satty --filename - --output-filename $filepath"
-        .. " && [ -f $filepath ] && wl-copy < \"$filepath\""
-    ),
+    modify_before_save = hl.dsp.exec_cmd("fish -c screenshot-modify"),
     pin = hl.dsp.exec_cmd("fish -c screenshot-pin"),
 }
