@@ -49,6 +49,7 @@ return {
     UP = "Up",
     DOWN = "Down",
 
+    GRAVE = "Grave", -- "`"/"~"/"ё"
     TAB = "Tab",
 
     HOME = "Home",

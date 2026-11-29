@@ -62,6 +62,7 @@ hl.bind("SUPER + SHIFT + " .. keys.W, common.dsp.sendNoctaliaMessage("panel-togg
 
 -- Clipboard
 hl.bind("SUPER + " .. keys.V, common.dsp.sendNoctaliaMessage("panel-toggle clipboard"))
+hl.bind("CONTROL + ALT + " .. keys.GRAVE, common.dsp.sendNoctaliaMessage("panel-toggle clipboard"))
 
 -- Notifications
 hl.bind("SUPER + " .. keys.A, common.dsp.sendNoctaliaMessage("panel-toggle control-center notifications"))
