@@ -11,11 +11,6 @@ hl.bind("SUPER + " .. keys.B, hl.dsp.focus({ workspace = "name:" .. browser }))
 hl.bind("SUPER + SHIFT + " .. keys.B, hl.dsp.window.move({ workspace = "name:" .. browser }))
 
 hl.workspace_rule({
-    workspace = "name:browser",
-    on_created_empty = common.dspstr.launch("vivaldi"),
-})
-
-hl.workspace_rule({
     workspace = "name:gg",
     monitor = monitors[1].name,
 })
@@ -30,3 +25,9 @@ hl.workspace_rule({
     monitor = monitors[2].name,
     default = true,
 })
+
+hl.on("workspace.created", function(ws)
+    if ws.is_empty and ws.name == browser then
+        hl.exec_cmd(common.dspstr.launch("vivaldi"))
+    end
+end)
