@@ -1,12 +1,16 @@
 {
+    // Well-known settings
     "workbench.tree.indent": 24,
-    "workbench.editor.wrapTabs": true,
     "workbench.tree.expandMode": "doubleClick",
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.tabActionCloseVisibility": false,
+    "window.closeWhenEmpty": true,
+    "editor.renderWhitespace": "all",
+    //
     "workbench.editor.focusRecentEditorAfterClose": false,
     "workbench.editor.openPositioning": "last",
     "security.workspace.trust.untrustedFiles": "open",
     "editor.unicodeHighlight.nonBasicASCII": false,
-    "window.closeWhenEmpty": true,
     "files.exclude": {
         "**/.git": false
     },
@@ -27,5 +31,5 @@
         "https://raw.githubusercontent.com/microsoft/vscode/": true,
         "https://schemastore.azurewebsites.net/": true,
         "https://www.schemastore.org/": true
-    }
+    },
 }
