@@ -9,6 +9,7 @@ hl.config({
         kb_layout = "us,ru",
         kb_variant = ",",
         -- kb_options = "grp:win_space_toggle",
+        kb_options = "fkeys:basic_13-24",
         accel_profile = "flat",
     },
     -- Uncomment the section below to enable software cursors; this can help with cursor display or behavior issues
