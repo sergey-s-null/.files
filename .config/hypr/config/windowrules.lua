@@ -169,3 +169,11 @@ hl.window_rule({
     },
     no_anim = true,
 })
+
+hl.window_rule({
+    match = {
+        class = "termfilechooser"
+    },
+    float = true,
+    center = true,
+})
