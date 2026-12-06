@@ -1,0 +1,5 @@
+{
+    "Lua.workspace.library": [
+        "./plugins/types.yazi/"
+    ],
+}

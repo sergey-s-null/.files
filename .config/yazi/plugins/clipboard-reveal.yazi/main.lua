@@ -11,7 +11,7 @@ return {
         if not output or not output.status.success then
             ya.notify({
                 title = "'wl-paste' failed",
-                content = tostring(err or output.stderr),
+                content = tostring(err or (output and output.stderr)),
                 level = "error",
                 timeout = 3,
             })
@@ -34,7 +34,7 @@ return {
         end
 
         local path = strip(lines[1])
-        
+
         local check = Command("test")
             :arg("-e")
             :arg(path)

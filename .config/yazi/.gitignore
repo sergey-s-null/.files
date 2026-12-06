@@ -1,7 +1,7 @@
 /*
+!.gitignore
 
-!/.gitignore
-
+!/.vscode
 !/yazi.toml
 !/keymap.toml
 !/plugins
