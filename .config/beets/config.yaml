@@ -13,6 +13,7 @@ plugins:
     - replaygain
     - fetchart
     - embedart
+    - lyrics
 musicbrainz:
     host: musicbrainz.org
     extra_tags: [alias, country, tracks, year]
@@ -28,3 +29,9 @@ embedart:
     auto: yes
     ifempty: no
     remove_art_file: yes
+lyrics:
+    auto: yes
+    force: no
+    print: no
+    sources: [lrclib, genius, lrcmux]
+    synced: yes
