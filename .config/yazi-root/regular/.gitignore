@@ -4,4 +4,5 @@
 !/.vscode
 !/yazi.toml
 !/keymap.toml
+!/package.toml
 !/plugins
