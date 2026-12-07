@@ -1,0 +1,7 @@
+[plugin]
+deps = []
+
+[[flavor.deps]]
+use = "identityapproved/lain"
+rev = "7b1262d"
+hash = "96c96f3e3273a376067f50faf8e2d87d"
