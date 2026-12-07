@@ -176,4 +176,5 @@ hl.window_rule({
     },
     float = true,
     center = true,
+    size = { 1400, 900 },
 })
