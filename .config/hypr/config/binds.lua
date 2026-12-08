@@ -25,7 +25,7 @@ hl.bind(keys.F23, hl.dsp.window.resize())
 ------------------
 
 hl.bind("SUPER + " .. keys.RETURN, common.dsp.launch("kitty"))
-hl.bind("SUPER + " .. keys.E, common.dsp.launch("dolphin"))
+-- hl.bind("SUPER + " .. keys.E, common.dsp.launch("dolphin"))
 hl.bind("SUPER + " .. keys.T, common.dsp.launch("gnome-text-editor --new-window"))
 hl.bind("CONTROL + SHIFT + " .. keys.ESCAPE, common.dsp.launch("kitty -e btop"))
 hl.bind("SUPER + " .. keys.Z, common.dsp.sendNoctaliaMessage("settings-toggle"))
