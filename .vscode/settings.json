@@ -25,7 +25,6 @@
         ".config/kdeglobals": true,
         ".config/keepassxc": true,
         ".config/kid3rc": true,
-        ".config/kitty": true,
         ".config/menus": true,
         ".config/micro": true,
         ".config/mimeapps.list": true,
