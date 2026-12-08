@@ -22,5 +22,6 @@ function link_dir --description 'Create a dir symlink with safety checks'
     echo "OK: Created symlink $link -> $target"
 end
 
+link_dir "/home/sergey/.config/yazi-root/regular" "/home/sergey/.config/yazi"
 link_dir "/home/sergey/.config/yazi-root/template/plugins/clipboard-reveal.yazi" "/home/sergey/.config/yazi-root/regular/plugins/clipboard-reveal.yazi"
 link_dir "/home/sergey/.config/yazi-root/template/plugins/clipboard-reveal.yazi" "/home/sergey/.config/yazi-root/file-picker/plugins/clipboard-reveal.yazi"
