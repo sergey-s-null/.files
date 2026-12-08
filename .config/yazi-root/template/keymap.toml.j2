@@ -159,14 +159,17 @@ keymap = [
 
     { on = "{", run = "tab_swap -1", desc = "Swap current tab with previous tab" },
     { on = "}", run = "tab_swap 1",  desc = "Swap current tab with next tab" },
+{%- if not file_picker %}
 
     # Tasks
     { on = "w", run = "tasks:show", desc = "Show task manager" },
+{%- endif %}
 
     # Help
     { on = "~",    run = "help", desc = "Open help" },
     { on = "<F1>", run = "help", desc = "Open help" },
 ]
+{%- if not file_picker %}
 
 [tasks]
 keymap = [
@@ -188,6 +191,7 @@ keymap = [
     { on = "~",    run = "help", desc = "Open help" },
     { on = "<F1>", run = "help", desc = "Open help" },
 ]
+{%- endif %}
 
 [spot]
 keymap = [
