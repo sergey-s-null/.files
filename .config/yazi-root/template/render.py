@@ -18,5 +18,5 @@ with regular_keymap_path.open("w") as f:
 
 
 with file_picker_keymap_path.open("w") as f:
-    rendered = template.render(file_picker=False)
+    rendered = template.render(file_picker=True)
     f.write(rendered)
