@@ -42,7 +42,17 @@ def main() -> int:
     full_cmd = [*args.termcmd, *yazi_args]
     LOGGER.info(f"Running {full_cmd!r}")
 
-    result = subprocess.run(full_cmd, check=False)
+    env = os.environ.copy()
+    env["YAZI_CONFIG_HOME"] = Path("~/.config/yazi-root/file-picker").expanduser()
+    if args.save == 1:
+        env["FILE_PICKER_SAVE"] = str(1)
+        env["FILE_PICKER_CHOOSER_FILE"] = args.out
+        env["FILE_PICKER_SAVE_FILE_NAME"] = Path(args.path).name
+    else:
+        env["FILE_PICKER_DIRECTORY"] = str(args.directory)
+        env["FILE_PICKER_MULTIPLE"] = str(args.multiple)
+
+    result = subprocess.run(full_cmd, check=False, env=env)
 
     return result.returncode
 
