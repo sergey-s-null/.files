@@ -13,16 +13,19 @@ return {
         end
 
         if action == "confirm" then
-            local save = os.getenv("FILE_PICKER_SAVE")
-            if save and save == "1" then
-                self:__save()
-            else
-                self:__notify_error("CONFIRM ACTION IS NOT IMPLEMENTED FOR NOT SAVE")
-            end
+            self:__confirm()
         elseif action == "toggle" then
             self:__toggle()
         else
             self:__notify_error("Action is unknown: " .. action .. ".")
+        end
+    end,
+    __confirm = function(self)
+        local save = os.getenv("FILE_PICKER_SAVE")
+        if save and save == "1" then
+            self:__save()
+        else
+            self:__notify_error("CONFIRM ACTION IS NOT IMPLEMENTED FOR NOT SAVE")
         end
     end,
     __save = function(self)
