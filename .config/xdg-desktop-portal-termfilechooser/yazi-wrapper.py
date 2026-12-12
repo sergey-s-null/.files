@@ -1,57 +1,113 @@
 #!/usr/bin/env python3
+import argparse
+import logging
+import os
 import subprocess
 import sys
+from argparse import ArgumentParser, Namespace
 from pathlib import Path
 
 
+def enable_logging():
+    logging.basicConfig(
+        filename=Path(__file__).parent / f"{Path(__file__).name}.log",
+        level=logging.DEBUG,
+    )
+
+
+if "DEBUG_WRAPPER" in os.environ:
+    enable_logging()
+
+
+LOGGER = logging.getLogger(__name__)
+
+
+class LoggingArgumentParser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs) -> None:
+        self.__logger = logging.getLogger(__name__)
+        super().__init__(*args, **kwargs)
+
+    def error(self, message: str) -> None:
+        self.__logger.error(f"Argument parser error: {message}")
+        self.exit(2)
+
+
 def main() -> int:
-    if len(sys.argv) < 7:
-        print(
-            "Usage: termfilechooser.py <multiple> <directory> <save> <path> <out> <debug> [TERMCMD...]",
-            file=sys.stderr,
-        )
-        return 2
+    args = parse_args()
 
-    _multiple, directory, save, path, out, debug, *termcmd = sys.argv[1:]
+    if args.debug == 1:
+        enable_logging()
 
-    if not termcmd:
-        print("Error: missing TERMCMD arguments", file=sys.stderr)
-        return 2
-
-    if debug == "1":
-        print(
-            f"DEBUG: multiple={_multiple!r} directory={directory!r} save={save!r} "
-            f"path={path!r} out={out!r} termcmd={termcmd!r}",
-            file=sys.stderr,
-        )
-
-    cmd = "yazi"
-    cwd_file = f"{out}.1"
-
-    if save == "1":
-        # save a file
-        yazi_args = [cmd, f"--chooser-file={out}", path]
-    elif directory == "1":
-        # upload files from a directory
-        yazi_args = [cmd, f"--chooser-file={out}", f"--cwd-file={cwd_file}", path]
-    elif _multiple == "1":
-        # upload multiple files
-        yazi_args = [cmd, f"--chooser-file={out}", path]
-    else:
-        # upload only 1 file
-        yazi_args = [cmd, f"--chooser-file={out}", path]
-
-    full_cmd = [*termcmd, *yazi_args]
-    if debug == "1":
-        print(f"DEBUG: running {full_cmd!r}", file=sys.stderr)
+    yazi_args = ["yazi", f"--chooser-file={args.out}", args.path]
+    full_cmd = [*args.termcmd, *yazi_args]
+    LOGGER.info(f"Running {full_cmd!r}")
 
     result = subprocess.run(full_cmd, check=False)
-
-    if directory == "1":
-        Path(cwd_file).unlink(missing_ok=True)
 
     return result.returncode
 
 
+def parse_args() -> Namespace:
+    parser = build_args_parser()
+    args = parser.parse_args()
+    validate_args(args)
+    return args
+
+
+def build_args_parser() -> ArgumentParser:
+    parser = LoggingArgumentParser(
+        description="Wrapper script invoked by xdg-desktop-portal-termfilechooser."
+    )
+
+    parser.add_argument(
+        "multiple",
+        choices=[0, 1],
+        type=int,
+        help="Whether selecting multiple files is allowed",
+    )
+    parser.add_argument(
+        "directory",
+        choices=[0, 1],
+        type=int,
+        help="Whether selecting a directory is requested",
+    )
+    parser.add_argument(
+        "save",
+        choices=[0, 1],
+        type=int,
+        help="Whether saving a file is requested",
+    )
+    parser.add_argument(
+        "path",
+        help="Initial path passed to the file chooser",
+    )
+    parser.add_argument(
+        "out",
+        help="Output file path for selected results",
+    )
+    parser.add_argument(
+        "debug",
+        choices=[0, 1],
+        type=int,
+        help="Debug flag ('1' to enable debug output)",
+    )
+    parser.add_argument(
+        "termcmd",
+        nargs=argparse.REMAINDER,
+        help="Remaining positional arguments forming TERMCMD",
+    )
+
+    return parser
+
+
+def validate_args(args: Namespace):
+    assert args.termcmd is not None, "TERMCMD is None"
+    assert Path(args.path).exists(), f"Path does not exist: {args.path}"
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as e:
+        LOGGER.error(e)
+        raise
