@@ -32,6 +32,7 @@ ueberzug_scale = 1
 ueberzug_offset = [0, 0, 0, 0]
 
 [opener]
+{%- if not file_picker %}
 no_default_action = [{ run = "true", desc = "<do nothing>" }]
 open_in_code = [
     { run = "code %s &", desc = "code %s" },
@@ -57,8 +58,10 @@ trash = [
     { run = "ya pub trash-restore --list %S", desc = "Restore selected files" },
     { run = "ya pub trash-empty --list %S", desc = "Empty trash bin" },
 ]
+{%- endif %}
 
 [open]
+{%- if not file_picker %}
 rules = [
     # Folder
     { mime = "folder/*", use = [
@@ -112,6 +115,7 @@ rules = [
         "reveal",
     ] },
 ]
+{%- endif %}
 
 [tasks]
 file_workers = 3
