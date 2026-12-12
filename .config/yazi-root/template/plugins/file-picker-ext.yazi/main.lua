@@ -19,23 +19,16 @@ return {
             else
                 self:__notify_error("CONFIRM ACTION IS NOT IMPLEMENTED FOR NOT SAVE")
             end
+        elseif action == "toggle" then
+            self:__toggle()
         else
             self:__notify_error("Action is unknown: " .. action .. ".")
         end
     end,
     __save = function(self)
-        local chooser_file_env = "FILE_PICKER_CHOOSER_FILE"
-        local save_file_name_env = "FILE_PICKER_SAVE_FILE_NAME"
-        local chooser_file = os.getenv(chooser_file_env)
-        local default_file_name = os.getenv(save_file_name_env)
-
-        if not chooser_file then
-            self:__notify_error("Environment variable is not specified: " .. chooser_file_env .. ".")
-            return
-        end
-
-        if not default_file_name then
-            self:__notify_error("Environment variable is not specified: " .. save_file_name_env .. ".")
+        local chooser_file = self:__get_env("FILE_PICKER_CHOOSER_FILE")
+        local default_file_name = self:__get_env("FILE_PICKER_SAVE_FILE_NAME")
+        if not chooser_file or not default_file_name then
             return
         end
 
@@ -64,6 +57,28 @@ return {
 
         ya.emit("quit", {})
     end,
+    __toggle = function(self)
+        local save = os.getenv("FILE_PICKER_SAVE")
+        if save and save == "1" then
+            return
+        end
+
+        local multiple = self:__get_env("FILE_PICKER_MULTIPLE")
+        local directory = self:__get_env("FILE_PICKER_DIRECTORY")
+        if not multiple or not directory or multiple ~= "1" then
+            return
+        end
+
+        local hovered = get_hovered()
+        if not hovered then
+            return
+        end
+
+        if hovered.cha.is_dir == (directory == "1") then
+            ya.emit("toggle", {})
+            ya.emit("arrow", { 1 })
+        end
+    end,
     __input_save_file_name = function(self, cwd, default_file_name)
         local input_title_prefix = "Save file: "
         local dots = "..."
@@ -81,6 +96,16 @@ return {
             title = "Save file: " .. cwd_display .. "/",
             value = default_file_name,
         }
+    end,
+    __get_env = function(self, name)
+        local value = os.getenv(name)
+
+        if not value then
+            self:__notify_error("Environment variable is not specified: " .. name .. ".")
+            return nil
+        end
+
+        return value
     end,
     __notify_error = function(self, msg)
         ya.notify({
