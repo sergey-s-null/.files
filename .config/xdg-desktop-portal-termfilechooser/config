@@ -2,7 +2,7 @@
 # (required for settings applying)
 
 [filechooser]
-cmd=yazi-wrapper.sh
+cmd=yazi-wrapper.py
 default_dir=$HOME
 ; Uncomment to skip creating destination save files with instructions in them
 ; create_help_file=0
