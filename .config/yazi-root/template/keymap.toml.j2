@@ -8,7 +8,7 @@
 
 [mgr]
 keymap = [
-    { on = "<C-v>", run= 'plugin clipboard-reveal', desc = "Reveal path from clipboard" },
+    { on = "<C-v>", run = 'plugin clipboard-reveal', desc = "Reveal path from clipboard" },
 
     { on = "<Esc>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
     { on = "<C-[>", run = "escape",             desc = "Exit visual mode, clear selection, or cancel search" },
@@ -51,13 +51,19 @@ keymap = [
     { on = "L", run = "forward", desc = "Forward to next directory" },
 
     # Toggle
-    { on = "<Space>", run = [ "toggle", "arrow 1" ], desc = "Toggle the current selection state" },
-    { on = "<C-a>",   run = "toggle_all --state=on", desc = "Select all files" },
-    { on = "<C-r>",   run = "toggle_all",            desc = "Invert selection of all files" },
+{%- if file_picker %}
+    { on = "<Space>", run = 'plugin file-picker-ext -- --action=toggle', desc = "Toggle the current selection state" },
+{%- else %}
+    { on = "<Space>", run = [ "toggle", "arrow 1" ],                     desc = "Toggle the current selection state" },
+    { on = "<C-a>",   run = "toggle_all --state=on",                     desc = "Select all files" },
+    { on = "<C-r>",   run = "toggle_all",                                desc = "Invert selection of all files" },
+{%- endif %}
 
+{%- if not file_picker %}
     # Visual mode
     { on = "v", run = "visual_mode",         desc = "Enter visual mode (selection mode)" },
     { on = "V", run = "visual_mode --unset", desc = "Enter visual mode (unset mode)" },
+{%- endif %}
 
     # Seeking
     { on = "K", run = "seek -5", desc = "Seek up 5 units in the preview" },
@@ -67,14 +73,18 @@ keymap = [
     { on = "<Tab>", run = "spot", desc = "Spot hovered file" },
 
     # Operation
-    { on = "o",         run = "open",                        desc = "Open selected files" },
-{%- if not file_picker %}
-    { on = "O",         run = "open --interactive",          desc = "Open selected files interactively" },
+{%- if file_picker %}
+    { on = "o",         run = "plugin file-picker-ext -- --action=confirm", desc = "Open selected files" },
+{%- else %}
+    { on = "o",         run = "open",                                       desc = "Open selected files" },
+    { on = "O",         run = "open --interactive",                         desc = "Open selected files interactively" },
 {%- endif %}
-    { on = "<Enter>",   run = "open",                        desc = "Open selected files" },
-{%- if not file_picker %}
-    { on = "<S-Enter>", run = "open --interactive",          desc = "Open selected files interactively" },
-    { on = "y",         run = "yank",                        desc = "Yank selected files (copy)" },
+{%- if file_picker %}
+    { on = "<Enter>",   run = "plugin file-picker-ext -- --action=confirm", desc = "Open selected files" },
+{%- else %}
+    { on = "<Enter>",   run = "open",                                       desc = "Open selected files" },
+    { on = "<S-Enter>", run = "open --interactive",                         desc = "Open selected files interactively" },
+    { on = "y",         run = "yank",                                       desc = "Yank selected files (copy)" },
 {%- endif %}
     # TODO: Disable [x, p, X, a, r] when stub file will be disabled
     { on = "x",         run = "yank --cut",                  desc = "Yank selected files (cut)" },
