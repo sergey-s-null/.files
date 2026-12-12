@@ -2,6 +2,13 @@ local get_cwd = ya.sync(function()
     return tostring(cx.active.current.cwd)
 end)
 
+local get_hovered = ya.sync(function()
+    return cx.active.current.hovered
+end)
+
+local has_selected = ya.sync(function()
+    return #cx.active.selected > 0
+end)
 
 return {
     entry = function(self, job)
@@ -25,7 +32,7 @@ return {
         if save and save == "1" then
             self:__save()
         else
-            self:__notify_error("CONFIRM ACTION IS NOT IMPLEMENTED FOR NOT SAVE")
+            self:__open()
         end
     end,
     __save = function(self)
@@ -59,6 +66,25 @@ return {
         file:close()
 
         ya.emit("quit", {})
+    end,
+    __open = function(self)
+        if has_selected() then
+            ya.emit("open", {})
+        else
+            local directory = self:__get_env("FILE_PICKER_DIRECTORY")
+            if not directory then
+                return
+            end
+
+            local hovered = get_hovered()
+            if not hovered then
+                return
+            end
+
+            if hovered.cha.is_dir == (directory == "1") then
+                ya.emit("open", {})
+            end
+        end
     end,
     __toggle = function(self)
         local save = os.getenv("FILE_PICKER_SAVE")
