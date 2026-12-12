@@ -11,6 +11,36 @@ local has_selected = ya.sync(function()
 end)
 
 return {
+    setup_header = function(self)
+        local get_file_picker_state_text = function()
+            local save = os.getenv("FILE_PICKER_SAVE")
+            if save and save == "1" then
+                return "save"
+            end
+
+            local multiple = os.getenv("FILE_PICKER_MULTIPLE")
+            local directory = os.getenv("FILE_PICKER_DIRECTORY")
+
+            if multiple == "0" and directory == "0" then
+                return "open single file"
+            elseif multiple == "0" and directory == "1" then
+                return "open single directory"
+            elseif multiple == "1" and directory == "0" then
+                return "open multiple files"
+            elseif multiple == "1" and directory == "1" then
+                return "open multiple directories"
+            else
+                return "open"
+            end
+        end
+
+        local get_file_picker_state = function()
+            local text = get_file_picker_state_text()
+            return ui.Span(" [" .. text .. "] "):fg("blue"):bold()
+        end
+
+        Header:children_add(get_file_picker_state, 500, Header.RIGHT)
+    end,
     entry = function(self, job)
         local action = job.args.action
 
