@@ -104,9 +104,12 @@ def validate_args(args: Namespace):
     assert args.termcmd is not None, "TERMCMD is None"
     p = Path(args.path)
     if args.save == 1:
-        assert p.parent.exists(), f"Parent directory for save path does not exist: {args.path}"
+        assert p.parent.exists(), (
+            f"Parent directory for save path does not exist: {args.path}"
+        )
     else:
         assert p.exists(), f"Path does not exist: {args.path}"
+
 
 if __name__ == "__main__":
     try:
