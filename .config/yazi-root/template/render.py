@@ -32,6 +32,15 @@ configs = [
             ),
         ],
     ),
+    TemplateConfig(
+        template=template_dir / "yazi.toml.j2",
+        render_configs=[
+            RenderConfig(
+                template_dir.parent / "regular" / "yazi.toml",
+                {}
+            ),
+        ],
+    ),
 ]
 
 
