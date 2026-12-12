@@ -25,3 +25,4 @@ end
 link_dir "/home/sergey/.config/yazi-root/regular" "/home/sergey/.config/yazi"
 link_dir "/home/sergey/.config/yazi-root/template/plugins/clipboard-reveal.yazi" "/home/sergey/.config/yazi-root/regular/plugins/clipboard-reveal.yazi"
 link_dir "/home/sergey/.config/yazi-root/template/plugins/clipboard-reveal.yazi" "/home/sergey/.config/yazi-root/file-picker/plugins/clipboard-reveal.yazi"
+link_dir "/home/sergey/.config/yazi-root/template/plugins/file-picker-ext.yazi" "/home/sergey/.config/yazi-root/file-picker/plugins/file-picker-ext.yazi"
