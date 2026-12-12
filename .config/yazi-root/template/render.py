@@ -37,7 +37,11 @@ configs = [
         render_configs=[
             RenderConfig(
                 template_dir.parent / "regular" / "yazi.toml",
-                {}
+                {"file_picker": False},
+            ),
+            RenderConfig(
+                template_dir.parent / "file-picker" / "yazi.toml",
+                {"file_picker": True},
             ),
         ],
     ),

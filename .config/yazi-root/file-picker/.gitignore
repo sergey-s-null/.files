@@ -3,7 +3,6 @@
 
 !/.vscode
 !/init.lua
-!/yazi.toml
 !/package.toml
 !/theme.toml
 !/plugins
