@@ -6,7 +6,6 @@ cmd=yazi-wrapper.py
 default_dir=$HOME
 create_help_file=0
 env=TERMCMD=kitty --class termfilechooser --title File-Picker
-env=YAZI_CONFIG_HOME=/home/sergey/.config/yazi-root/file-picker
 
 ; Mode must be one of 'suggested', 'default', or 'last'.
 open_mode=suggested
