@@ -4,9 +4,7 @@
 [filechooser]
 cmd=yazi-wrapper.py
 default_dir=$HOME
-; Uncomment to skip creating destination save files with instructions in them
-; create_help_file=0
-; Uncomment and edit the line below to change the terminal emulator command
+create_help_file=0
 env=TERMCMD=kitty --class termfilechooser --title File-Picker
 env=YAZI_CONFIG_HOME=/home/sergey/.config/yazi-root/file-picker
 
