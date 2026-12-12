@@ -1,22 +1,45 @@
+from dataclasses import dataclass
 from pathlib import Path
 
 import jinja2
 
-template_path = Path(__file__).parent / "keymap.toml.j2"
-regular_keymap_path = Path(__file__).parent.parent / "regular" / "keymap.toml"
-file_picker_keymap_path = Path(__file__).parent.parent / "file-picker" / "keymap.toml"
+
+@dataclass(frozen=True)
+class RenderConfig:
+    destination: Path
+    render_options: dict[str, object]
 
 
-with template_path.open("r") as f:
-    raw_content = f.read()
-    template = jinja2.Template(raw_content)
+@dataclass(frozen=True)
+class TemplateConfig:
+    template: Path
+    render_configs: list[RenderConfig]
 
 
-with regular_keymap_path.open("w") as f:
-    rendered = template.render(file_picker=False)
-    f.write(rendered)
+template_dir = Path(__file__).parent
+
+configs = [
+    TemplateConfig(
+        template=template_dir / "keymap.toml.j2",
+        render_configs=[
+            RenderConfig(
+                template_dir.parent / "regular" / "keymap.toml",
+                {"file_picker": False},
+            ),
+            RenderConfig(
+                template_dir.parent / "file-picker" / "keymap.toml",
+                {"file_picker": True},
+            ),
+        ],
+    ),
+]
 
 
-with file_picker_keymap_path.open("w") as f:
-    rendered = template.render(file_picker=True)
-    f.write(rendered)
+for template_config in configs:
+    with template_config.template.open("r") as f:
+        template = jinja2.Template(f.read())
+
+    for render_config in template_config.render_configs:
+        with render_config.destination.open("w") as f:
+            rendered = template.render(**render_config.render_options)
+            f.write(rendered)
