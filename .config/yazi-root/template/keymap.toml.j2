@@ -80,11 +80,12 @@ keymap = [
     { on = "O",         run = "open --interactive",                         desc = "Open selected files interactively" },
 {%- endif %}
 {%- if file_picker %}
-    { on = "<Enter>",   run = "plugin file-picker-ext -- --action=confirm", desc = "Open selected files" },
+    { on = "<Enter>",   run = "plugin file-picker-ext -- --action=confirm",         desc = "Open selected files" },
+    { on = "<S-Enter>", run = "plugin file-picker-ext -- --action=save_to_hovered", desc = "Save to hovered file" },
 {%- else %}
-    { on = "<Enter>",   run = "open",                                       desc = "Open selected files" },
-    { on = "<S-Enter>", run = "open --interactive",                         desc = "Open selected files interactively" },
-    { on = "y",         run = "yank",                                       desc = "Yank selected files (copy)" },
+    { on = "<Enter>",   run = "open",                                               desc = "Open selected files" },
+    { on = "<S-Enter>", run = "open --interactive",                                 desc = "Open selected files interactively" },
+    { on = "y",         run = "yank",                                               desc = "Yank selected files (copy)" },
 {%- endif %}
     # TODO: Disable [x, p, X, a, r] when stub file will be disabled
     { on = "x",         run = "yank --cut",                  desc = "Yank selected files (cut)" },

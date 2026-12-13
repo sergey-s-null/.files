@@ -51,6 +51,8 @@ return {
 
         if action == "confirm" then
             self:__confirm()
+        elseif action == "save_to_hovered" then
+            self:__save_to_hovered()
         elseif action == "toggle" then
             self:__toggle()
         else
@@ -98,14 +100,32 @@ return {
             end
         end
 
-        local file, err = io.open(chooser_file, "w")
-        if not file then
-            self:__notify_error(tostring(err))
+        if not self:__choose(chooser_file, save_path) then
             return
         end
 
-        file:write(save_path)
-        file:close()
+        ya.emit("quit", {})
+    end,
+    __save_to_hovered = function(self)
+        local save = os.getenv("FILE_PICKER_SAVE")
+        local chooser_file = os.getenv("FILE_PICKER_CHOOSER_FILE")
+        if not save or save ~= "1" or not chooser_file then
+            return
+        end
+
+        local hovered = get_hovered()
+        if not hovered or hovered.cha.is_dir then
+            return
+        end
+
+        local hovered_path = tostring(hovered.url.path)
+        if not self:__confirm_rewrite(hovered_path) then
+            return
+        end
+
+        if not self:__choose(chooser_file, hovered_path) then
+            return
+        end
 
         ya.emit("quit", {})
     end,
@@ -184,6 +204,17 @@ return {
             title = "Warning",
             body = pad_right("File already exist:", inner_width) .. "\n" .. save_path_disp .. "\n\nRewrite?",
         }
+    end,
+    __choose = function(self, chooser_file, path)
+        local file, err = io.open(chooser_file, "w")
+        if not file then
+            self:__notify_error(tostring(err))
+            return false
+        end
+
+        file:write(path)
+        file:close()
+        return true
     end,
     __get_env = function(self, name)
         local value = os.getenv(name)
