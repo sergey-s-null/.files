@@ -86,6 +86,18 @@ return {
 
         local save_path = cwd .. "/" .. file_name
 
+        local cha, _ = fs.cha(Url(save_path), true)
+        if cha then
+            if cha.is_dir then
+                self:__notify_error("Specified path targets to directory.")
+                return
+            end
+
+            if not self:__confirm_rewrite(save_path) then
+                return
+            end
+        end
+
         local file, err = io.open(chooser_file, "w")
         if not file then
             self:__notify_error(tostring(err))
@@ -154,6 +166,23 @@ return {
             },
             title = "Save file: " .. cwd_display .. "/",
             value = default_file_name,
+        }
+    end,
+    __confirm_rewrite = function(self, path)
+        local pad_right = function(str, size)
+            return string.format("%-" .. size .. "s", str)
+        end
+
+        local width = 60
+        local inner_width = width - 2
+        local dots = "..."
+        local save_path_disp = #path > inner_width
+            and dots .. string.sub(path, #path + 1 - inner_width + #dots, #path + 1)
+            or pad_right(path, inner_width)
+        return ya.confirm {
+            pos = { "center", w = width, h = 8 },
+            title = "Warning",
+            body = pad_right("File already exist:", inner_width) .. "\n" .. save_path_disp .. "\n\nRewrite?",
         }
     end,
     __get_env = function(self, name)
