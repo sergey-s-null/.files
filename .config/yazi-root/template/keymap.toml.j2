@@ -86,28 +86,19 @@ keymap = [
     { on = "<Enter>",   run = "open",                                               desc = "Open selected files" },
     { on = "<S-Enter>", run = "open --interactive",                                 desc = "Open selected files interactively" },
     { on = "y",         run = "yank",                                               desc = "Yank selected files (copy)" },
-{%- endif %}
-    # TODO: Disable [x, p, X, a, r] when stub file will be disabled
     { on = "x",         run = "yank --cut",                  desc = "Yank selected files (cut)" },
     { on = "p",         run = "paste",                       desc = "Paste yanked files" },
-{%- if not file_picker %}
     { on = "P",         run = "paste --force",               desc = "Paste yanked files (overwrite if the destination exists)" },
     { on = "-",         run = "link",                        desc = "Symlink the absolute path of yanked files" },
     { on = "_",         run = "link --relative",             desc = "Symlink the relative path of yanked files" },
     { on = "<C-->",     run = "hardlink",                    desc = "Hardlink yanked files" },
     { on = "Y",         run = "unyank",                      desc = "Cancel the yank status" },
-{%- endif %}
     { on = "X",         run = "unyank",                      desc = "Cancel the yank status" },
-{%- if not file_picker %}
     { on = "d",         run = "remove",                      desc = "Trash selected files" },
     { on = "D",         run = "remove --permanently",        desc = "Permanently delete selected files" },
-{%- endif %}
     { on = "a",         run = "create",                      desc = "Create a file (ends with / for directories)" },
-{%- if not file_picker %}
     { on = "A",         run = "bulk_create",                 desc = "Bulk create files" },
-{%- endif %}
     { on = "r",         run = "rename --cursor=before_ext",  desc = "Rename selected file(s)" },
-{%- if not file_picker %}
     { on = ";",         run = "shell --interactive",         desc = "Run a shell command" },
     { on = ":",         run = "shell --block --interactive", desc = "Run a shell command (block until finishes)" },
 {%- endif %}
